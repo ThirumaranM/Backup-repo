@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-800: #0B1F35;
+  --color-navy-900: #050E1A;
+  --color-navy-950: #030810;
+  
+  --color-steel-300: #A8B2BD;
+  --color-steel-400: #8E9AA6;
+  --color-steel-500: #6C757D;
+  --color-steel-600: #495057;
+  
+  --color-gold-300: #F3E7C4;
+  --color-gold-400: #E5C158;
+  --color-gold-500: #C89B3C;
+  --color-gold-600: #9E7528;
+  --color-gold-700: #78581E;
+  
+  --color-industrial-bg: #030812;
+  
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-orbitron), system-ui, sans-serif;
+}
+
+/* Override the default dark variant to use a class selector (Tailwind v4) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #D8DFE7;
+  --foreground: #0F1E36;
+  
+  --card-bg: rgba(241, 245, 249, 0.5);
+  --card-border: rgba(11, 31, 53, 0.12);
+  --card-shadow: 0 10px 30px 0 rgba(11, 31, 53, 0.04);
+  
+  --card-hover-bg: rgba(248, 250, 252, 0.8);
+  --card-hover-border: rgba(200, 155, 60, 0.5);
+  --card-hover-shadow: 0 15px 45px 0 rgba(200, 155, 60, 0.08);
+  
+  --card-bg-gold: rgba(243, 231, 196, 0.4);
+  
+  --radial-glow-blue: radial-gradient(circle, rgba(11, 31, 53, 0.12) 0%, rgba(216, 223, 231, 0) 70%);
+  --radial-glow-gold: radial-gradient(circle, rgba(200, 155, 60, 0.1) 0%, rgba(216, 223, 231, 0) 75%);
+  
+  --map-filter: grayscale(20%) contrast(90%) brightness(95%);
+  
+  --fade-from: #D8DFE7;
+  --fade-from-90: rgba(216, 223, 231, 0.9);
+  --fade-from-40: rgba(216, 223, 231, 0.4);
+}
+
+.dark {
+  --background: #030812;
+  --foreground: #F8FAFC;
+  
+  --card-bg: rgba(11, 31, 53, 0.15);
+  --card-border: rgba(142, 154, 166, 0.15);
+  --card-shadow: 0 10px 40px 0 rgba(3, 8, 18, 0.5);
+  
+  --card-hover-bg: rgba(11, 31, 53, 0.25);
+  --card-hover-border: rgba(200, 155, 60, 0.25);
+  --card-hover-shadow: 0 15px 45px 0 rgba(200, 155, 60, 0.08);
+  
+  --card-bg-gold: rgba(11, 31, 53, 0.2);
+  
+  --radial-glow-blue: radial-gradient(circle, rgba(11, 31, 53, 0.4) 0%, rgba(3, 8, 18, 0) 70%);
+  --radial-glow-gold: radial-gradient(circle, rgba(200, 155, 60, 0.15) 0%, rgba(3, 8, 18, 0) 75%);
+  
+  --map-filter: invert(90%) hue-rotate(180deg) brightness(85%) contrast(90%);
+  
+  --fade-from: #030812;
+  --fade-from-90: rgba(3, 8, 18, 0.9);
+  --fade-from-40: rgba(3, 8, 18, 0.4);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #030812;
+}
+::-webkit-scrollbar-thumb {
+  background: #203A54;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C89B3C;
+}
+
+html, body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Styles */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.glass-card-hover:hover {
+  background: var(--card-hover-bg);
+  border: 1px solid var(--card-hover-border);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.glass-card-gold {
+  background: var(--card-bg-gold);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(200, 155, 60, 0.2);
+  box-shadow: 0 10px 45px 0 rgba(200, 155, 60, 0.05);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Metallic Text & Accents */
+.metallic-text {
+  background: linear-gradient(135deg, #FFFFFF 20%, #CBD5E1 60%, #8E9AA6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #FFF7D6 0%, #C89B3C 50%, #9E7528 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.metallic-border {
+  border: 1px solid;
+  border-image: linear-gradient(to right, #6C757D, #C89B3C, #0B1F35) 1;
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-infinite {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+}
+
+.animate-marquee-infinite:hover {
+  animation-play-state: paused;
+}
+
+/* Custom radial glows */
+.radial-glow-blue {
+  background: var(--radial-glow-blue);
+}
+
+.radial-glow-gold {
+  background: var(--radial-glow-gold);
+}
